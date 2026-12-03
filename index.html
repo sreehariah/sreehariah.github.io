@@ -1,332 +1,352 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>Sreehari A H | Software Engineer</title>
-  <meta name="description" content="Portfolio of Sreehari A H, Mid-Senior Software Engineer specializing in AI/ML, Backend Development, and Python.">
-  <meta name="keywords" content="Sreehari A H, Software Engineer, Python, AI, ML, Backend, Fullstack, Developer">
+
+  <title>Sreehari A H | AI &amp; Computer Vision Engineer</title>
+  <meta name="description" content="Portfolio of Sreehari A H — AI &amp; Computer Vision Engineer and Backend Team Lead. Building vision pipelines, LLM workflows, and scalable full-stack systems in Python.">
+  <meta name="keywords" content="Sreehari A H, AI Engineer, Computer Vision, Machine Learning, Deep Learning, PyTorch, OpenCV, Python, Backend, Full-Stack, Team Lead">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Fonts -->
+  <!-- Fonts: Fraunces (display serif) · Plus Jakarta Sans (body) · JetBrains Mono (labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!-- Icons -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 
-  <!-- Tailwind (for rapid grid/flex layout handling) via CDN for simplicity, but custom CSS handles the heavy lifting -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
-          },
-          colors: {
-            primary: '#0df0d6', // Neon Cyan
-            secondary: '#7000ff', // Deep Purple
-            dark: '#0a0a0f',
-            card: 'rgba(20, 20, 25, 0.7)',
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Custom CSS -->
   <link href="assets/css/modern.css" rel="stylesheet">
 </head>
 
-<body class="bg-dark text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-dark">
-
-  <!-- Three.js Canvas Container -->
-  <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none opacity-50"></div>
+<body>
 
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
-    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#hero" class="text-2xl font-display font-bold text-white tracking-wider glow-text">SAH<span class="text-primary">.</span></a>
-      <div class="hidden md:flex space-x-8">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Contact</a>
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand">Sreehari A H<span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="#about" class="nav-link"><span class="idx">01</span>About</a>
+        <a href="#experience" class="nav-link"><span class="idx">02</span>Experience</a>
+        <a href="#work" class="nav-link"><span class="idx">03</span>Work</a>
+        <a href="#skills" class="nav-link"><span class="idx">04</span>Skills</a>
+        <a href="Sreehari_AH_Resume.pdf" target="_blank" class="nav-cta">Résumé ↗</a>
       </div>
-      <button class="md:hidden text-white text-2xl z-50" id="mobile-menu-btn">
-        <i class="ri-menu-3-line"></i>
-      </button>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu"><i class="ri-menu-3-line"></i></button>
     </div>
   </nav>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="fixed inset-0 bg-dark/95 backdrop-blur-xl z-40 hidden flex flex-col justify-center items-center space-y-8 text-2xl font-display font-semibold transition-opacity duration-300 opacity-0">
-    <a href="#about" class="mobile-link text-white hover:text-primary transition">About</a>
-    <a href="#experience" class="mobile-link text-white hover:text-primary transition">Experience</a>
-    <a href="#projects" class="mobile-link text-white hover:text-primary transition">Projects</a>
-    <a href="#skills" class="mobile-link text-white hover:text-primary transition">Skills</a>
-    <a href="#contact" class="mobile-link text-white hover:text-primary transition">Contact</a>
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" class="m-link"><span class="idx">01</span>About</a>
+    <a href="#experience" class="m-link"><span class="idx">02</span>Experience</a>
+    <a href="#work" class="m-link"><span class="idx">03</span>Work</a>
+    <a href="#skills" class="m-link"><span class="idx">04</span>Skills</a>
+    <a href="#contact" class="m-link"><span class="idx">05</span>Contact</a>
   </div>
 
-  <main class="relative z-10 container mx-auto px-6 md:px-12">
-    
-    <!-- Hero Section -->
-    <section id="hero" class="min-h-screen flex flex-col justify-center pt-20">
-      <p class="text-primary font-display tracking-widest uppercase mb-4 slide-up-1">Hi, my name is</p>
-      <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-4 slide-up-2">Sreehari A H.</h1>
-      <h2 class="text-4xl md:text-6xl font-display font-bold text-gray-400 mb-8 slide-up-3">I build intelligent backend systems.</h2>
-      <p class="max-w-2xl text-lg md:text-xl text-gray-400 leading-relaxed mb-10 slide-up-4">
-        Mid-Senior Software Engineer specializing in <span class="text-white font-medium">AI/ML</span>, <span class="text-white font-medium">Backend Development</span>, and <span class="text-white font-medium">Cloud Infrastructure</span>. Currently architecting scalable fintech systems using Docker, Kubernetes, and modern DevOps practices.
-      </p>
-      <div class="flex flex-wrap gap-4 slide-up-5">
-        <a href="#contact" class="btn-primary">Get In Touch</a>
-        <a href="Sreehari_AH_Resume.pdf" target="_blank" class="btn-secondary">View Resume</a>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-24 fade-in-section">
-      <div class="flex items-center gap-4 mb-12">
-        <h2 class="text-3xl md:text-4xl font-display font-bold text-white"><span class="text-primary mr-2">01.</span> About Me</h2>
-        <div class="h-px bg-gray-700 flex-grow max-w-sm"></div>
-      </div>
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6 text-gray-400 leading-relaxed text-lg">
-          <p>
-            I am a Software Engineer with over 4 years of experience spanning AI application development, backend engineering, automation, and software quality. I thrive on owning projects end-to-end, from architecture and prototyping through to production deployment.
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-grid"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <div class="status"><span class="ping"></span> Backend Team Lead @ Finnest · open to AI / CV roles</div>
+          <p class="eyebrow">Sreehari A H</p>
+          <h1 class="serif">I teach machines<br>to <em>see</em> &amp; <em>reason</em>.</h1>
+          <p class="sub">
+            <b>AI &amp; Computer Vision Engineer</b> and <b>Backend Team Lead</b> — I build end-to-end AI products, from vision pipelines and LLM workflows to the scalable full-stack systems that serve them.
           </p>
-          <p>
-            My recent work involves building scalable fintech systems using Docker, Kubernetes, and modern DevOps practices. I've independently delivered an AI-powered text-to-speech system and designed automation frameworks that significantly improved testing efficiency.
-          </p>
-          <p>
-            I am strong in Python, Java, SQL, and machine learning, with hands-on exposure to LLM-based workflows, API integration, and cloud platforms.
-          </p>
-        </div>
-        <div class="relative group mx-auto md:ml-auto w-64 h-64 md:w-100 md:h-140">
-          <div class="absolute inset-0 border-2 border-primary rounded-xl translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-300 z-0"></div>
-          <!-- You can place your actual profile image here. If missing, it falls back gracefully -->
-          <img src="assets/img/profile-img.jpg" alt="Sreehari A H" class="relative z-10 w-full h-full object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-300 mix-blend-luminosity group-hover:mix-blend-normal opacity-90 group-hover:opacity-100 bg-gray-800" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop';">
-          <!-- Fallback image used just in case profile-img.jpg is missing -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="py-24 fade-in-section">
-      <div class="flex items-center gap-4 mb-12">
-        <h2 class="text-3xl md:text-4xl font-display font-bold text-white"><span class="text-primary mr-2">02.</span> Professional Experience</h2>
-        <div class="h-px bg-gray-700 flex-grow max-w-sm"></div>
-      </div>
-      
-      <div class="space-y-12 max-w-4xl border-l-2 border-gray-800 ml-4 md:ml-6 pl-8 relative">
-        
-        <!-- Finnest -->
-        <div class="relative">
-          <div class="absolute w-4 h-4 bg-primary rounded-full -left-[41px] top-1.5 shadow-[0_0_15px_#0df0d6]"></div>
-          <h3 class="text-2xl font-display font-bold text-white">Software Developer <span class="text-primary">@ Finnest Technologies</span></h3>
-          <p class="text-sm font-mono text-gray-500 mb-4 mt-1">June 2025 - Present | Kochi</p>
-          <ul class="list-none space-y-2 text-gray-400">
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Designing and building scalable fintech applications, owning features end-to-end from architecture through deployment.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Driving containerization and orchestration of services using Docker and Kubernetes.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Championing DevOps best practices to streamline software delivery and improve release reliability.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Leading integration of third-party APIs to extend product functionality and improve interoperability.</li>
-          </ul>
-        </div>
-
-        <!-- Nintriva -->
-        <div class="relative">
-          <div class="absolute w-4 h-4 bg-gray-600 rounded-full -left-[41px] top-1.5"></div>
-          <h3 class="text-2xl font-display font-bold text-white">Software Engineer <span class="text-primary">@ Nintriva Technology Solutions</span></h3>
-          <p class="text-sm font-mono text-gray-500 mb-4 mt-1">July 2024 - May 2025 | Ernakulam</p>
-          <ul class="list-none space-y-2 text-gray-400">
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Owned end-to-end development of an AI-powered text-to-speech project, from design through implementation.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Built core AI-driven features for a children's story application, including backend systems and infrastructure.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Diagnosed and resolved complex customer issues by identifying root causes and implementing durable fixes.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Drove Agile practices across the team to accelerate prototyping, testing, and production rollout.</li>
-          </ul>
-        </div>
-
-        <!-- Innovature -->
-        <div class="relative">
-          <div class="absolute w-4 h-4 bg-gray-600 rounded-full -left-[41px] top-1.5"></div>
-          <h3 class="text-2xl font-display font-bold text-white">Software Engineer <span class="text-primary">@ Innovature Software Labs</span></h3>
-          <p class="text-sm font-mono text-gray-500 mb-4 mt-1">July 2023 - June 2025 | Ernakulam</p>
-          <ul class="list-none space-y-2 text-gray-400">
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Owned design and execution of comprehensive test plans and test cases, driving down system defects.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Architected automation frameworks and tooling that improved testing efficiency across releases.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Automated repetitive operational processes, including data entry and reporting workflows.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Led regression testing for software releases using custom automation techniques.</li>
-          </ul>
-        </div>
-
-        <!-- Cyberprism -->
-        <div class="relative">
-          <div class="absolute w-4 h-4 bg-gray-600 rounded-full -left-[41px] top-1.5"></div>
-          <h3 class="text-xl font-display font-bold text-white">Project Trainee <span class="text-primary">@ Cyberprism Software Solutions</span></h3>
-          <p class="text-sm font-mono text-gray-500 mb-4 mt-1">Jan 2022 - Jan 2023 | Ernakulam</p>
-          <ul class="list-none space-y-2 text-gray-400">
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Collaborated with UI/UX designers to convert visual concepts into functional web applications.</li>
-            <li class="relative pl-6 before:content-['▹'] before:absolute before:left-0 before:text-primary">Designed database schemas for secure storage of user data, improving scalability.</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 fade-in-section">
-      <div class="flex items-center gap-4 mb-12">
-        <h2 class="text-3xl md:text-4xl font-display font-bold text-white"><span class="text-primary mr-2">03.</span> Featured Projects</h2>
-        <div class="h-px bg-gray-700 flex-grow max-w-sm"></div>
-      </div>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Project 1 -->
-        <div class="glass-card p-6 rounded-xl transform hover:-translate-y-2 transition-transform duration-300 group flex flex-col h-full">
-          <div class="flex justify-between items-center mb-6">
-            <i class="ri-folder-3-line text-4xl text-primary"></i>
-            <a href="#" class="text-gray-400 hover:text-primary transition"><i class="ri-github-line text-2xl"></i></a>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary"><i class="ri-arrow-right-up-line"></i> View Work</a>
+            <a href="Sreehari_AH_Resume.pdf" target="_blank" class="btn btn-ghost"><i class="ri-file-text-line"></i> Download Résumé</a>
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-primary transition mb-3">SonicLabs</h3>
-          <p class="text-gray-400 text-sm flex-grow mb-6">
-            An advanced ML/AI project integrating state-of-the-art text-to-speech models. Focused on embedding generative AI capabilities seamlessly into dynamic application workflows.
-          </p>
-          <ul class="flex flex-wrap gap-3 font-mono text-xs text-gray-500">
-            <li>FastAPI</li>
-            <li>React</li>
-            <li>Generative AI</li>
-          </ul>
         </div>
 
-        <!-- Project 2 -->
-        <div class="glass-card p-6 rounded-xl transform hover:-translate-y-2 transition-transform duration-300 group flex flex-col h-full">
-          <div class="flex justify-between items-center mb-6">
-            <i class="ri-folder-3-line text-4xl text-primary"></i>
-            <a href="#" class="text-gray-400 hover:text-primary transition"><i class="ri-github-line text-2xl"></i></a>
+        <div class="portrait">
+          <div class="halo"></div>
+          <div class="frame">
+            <img src="assets/img/profile-img.jpg" alt="Sreehari A H"
+                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop';">
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-primary transition mb-3">Dust Storm Detection</h3>
-          <p class="text-gray-400 text-sm flex-grow mb-6">
-            A comprehensive machine learning system designed to detect and predict dust storms. Involved heavy processing and analysis of complex HDF4 meteorological data files.
-          </p>
-          <ul class="flex flex-wrap gap-3 font-mono text-xs text-gray-500">
-            <li>Python</li>
-            <li>SVM</li>
-            <li>Scikit-learn</li>
-            <li>HDF4</li>
-          </ul>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="glass-card p-6 rounded-xl transform hover:-translate-y-2 transition-transform duration-300 group flex flex-col h-full">
-          <div class="flex justify-between items-center mb-6">
-            <i class="ri-folder-3-line text-4xl text-primary"></i>
-            <a href="#" class="text-gray-400 hover:text-primary transition"><i class="ri-github-line text-2xl"></i></a>
+          <div class="tag">
+            <div class="k">Currently</div>
+            <div class="v">Backend Team Lead</div>
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-primary transition mb-3">Blood Cancer Detection</h3>
-          <p class="text-gray-400 text-sm flex-grow mb-6">
-            An AI diagnostic tool utilizing deep learning to identify markers in medical data. Handled HDF5 format data, featuring a full-stack interface for analysis.
-          </p>
-          <ul class="flex flex-wrap gap-3 font-mono text-xs text-gray-500">
-            <li>PyTorch</li>
-            <li>TensorFlow</li>
-            <li>Next.js</li>
-            <li>Django</li>
-          </ul>
         </div>
-
       </div>
-    </section>
+    </div>
+  </header>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 fade-in-section">
-      <div class="flex items-center gap-4 mb-12">
-        <h2 class="text-3xl md:text-4xl font-display font-bold text-white"><span class="text-primary mr-2">04.</span> Technical Arsenal</h2>
-        <div class="h-px bg-gray-700 flex-grow max-w-sm"></div>
-      </div>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div>
-          <h4 class="text-xl font-bold text-white mb-4 border-b border-gray-800 pb-2">Languages</h4>
-          <ul class="space-y-2 text-gray-400">
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Python</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Java</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> SQL</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> C / C++</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> JavaScript/HTML/CSS</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xl font-bold text-white mb-4 border-b border-gray-800 pb-2">AI / Machine Learning</h4>
-          <ul class="space-y-2 text-gray-400">
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Large Language Models</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> PyTorch & TensorFlow</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Scikit-learn</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> LangChain & Haystack</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Vector DBs (Chroma/FAISS)</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xl font-bold text-white mb-4 border-b border-gray-800 pb-2">Web & Frameworks</h4>
-          <ul class="space-y-2 text-gray-400">
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> FastAPI</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Django</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> React & Next.js</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> RESTful API Integration</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xl font-bold text-white mb-4 border-b border-gray-800 pb-2">DevOps & Tools</h4>
-          <ul class="space-y-2 text-gray-400">
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Docker</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Kubernetes</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> AWS & Google Cloud</li>
-            <li class="flex items-center gap-2"><i class="ri-check-line text-primary"></i> Test Automation</li>
-          </ul>
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Computer Vision</span><span>PyTorch</span><span>OpenCV</span><span>LLMs &amp; RAG</span><span>FastAPI</span><span>Python</span><span>Kubernetes</span><span>TensorFlow</span>
+      <span>Computer Vision</span><span>PyTorch</span><span>OpenCV</span><span>LLMs &amp; RAG</span><span>FastAPI</span><span>Python</span><span>Kubernetes</span><span>TensorFlow</span>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- About -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="section-head" style="margin-bottom:34px">
+              <span class="num">01 — About</span>
+              <h2 class="serif">Engineering intelligence,<br>end to end.</h2>
+            </div>
+            <p>
+              I'm an engineer with <b>4+ years</b> building AI and computer-vision systems on strong full-stack and backend foundations. I was recently promoted to <b>Backend Team Lead at Finnest Technologies</b> (October 2025), where I lead a team shipping scalable fintech services.
+            </p>
+            <p>
+              I love owning products end-to-end — from <b>image &amp; video perception pipelines</b> and LLM-based workflows to the APIs and interfaces that serve them. I independently delivered <b>Room2Move-AI</b>, a vision pipeline that turns room photos into structured inventories, and an AI text-to-speech system.
+            </p>
+            <p>
+              I'm strong in <b>Python</b> and deep learning (PyTorch, TensorFlow, OpenCV), with a solid full-stack background in FastAPI, React and Next.js, plus Docker, Kubernetes and modern DevOps.
+            </p>
+          </div>
+
+          <aside class="about-aside reveal">
+            <div class="fact"><div class="n">4+</div><div class="l">Years building AI &amp; software</div></div>
+            <div class="fact"><div class="n">10+</div><div class="l">AI / CV &amp; full-stack projects shipped</div></div>
+            <div class="fact"><div class="n">Lead</div><div class="l">Backend team at Finnest Technologies</div></div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-32 text-center fade-in-section max-w-2xl mx-auto">
-      <p class="text-primary font-display tracking-widest uppercase mb-4">05. What's Next?</p>
-      <h2 class="text-5xl font-display font-bold text-white mb-6">Get In Touch</h2>
-      <p class="text-gray-400 text-lg mb-10 leading-relaxed">
-        I'm currently exploring new opportunities in Software Engineering and AI development. Whether you have a question or just want to say hi, my inbox is always open. I'll try my best to get back to you!
-      </p>
-      <a href="mailto:sreehariah1@gmail.com" class="btn-primary py-4 px-8 text-lg inline-block">Say Hello</a>
+    <!-- Experience -->
+    <section class="block" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="num">02 — Experience</span>
+          <h2 class="serif">Where I've worked</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="xp reveal">
+            <div class="top">
+              <h3 class="serif">Backend Team Lead <span class="co">· Finnest Technologies</span><span class="chip-promo">Promoted Oct 2025</span></h3>
+              <span class="when">Jun 2025 — Present · Kochi</span>
+            </div>
+            <ul>
+              <li>Promoted to lead the backend team; own technical direction, code quality and delivery for scalable fintech services.</li>
+              <li>Architect and build features end-to-end, from system design through containerized deployment on Docker &amp; Kubernetes.</li>
+              <li>Drive DevOps and CI/CD best practices to improve release reliability and delivery speed across the team.</li>
+              <li>Lead integration of third-party and internal APIs to extend product functionality and interoperability.</li>
+            </ul>
+          </article>
+
+          <article class="xp reveal">
+            <div class="top">
+              <h3 class="serif">Software Engineer <span class="co">· Nintriva Technology Solutions</span></h3>
+              <span class="when">Jul 2024 — May 2025 · Ernakulam</span>
+            </div>
+            <ul>
+              <li>Owned end-to-end development of an AI-powered text-to-speech product, from model integration through production.</li>
+              <li>Built core AI-driven features and supporting backend infrastructure for a children's story application.</li>
+              <li>Diagnosed and resolved complex production issues by finding root causes and shipping durable fixes.</li>
+              <li>Drove Agile practices to accelerate prototyping, testing and release.</li>
+            </ul>
+          </article>
+
+          <article class="xp reveal">
+            <div class="top">
+              <h3 class="serif">Associate Engineer <span class="co">· Innovature Software Labs</span></h3>
+              <span class="when">Jul 2023 — Jun 2025 · Ernakulam</span>
+            </div>
+            <ul>
+              <li>Designed and executed comprehensive test plans and test cases, driving down system defects.</li>
+              <li>Architected automation frameworks and tooling that improved testing efficiency across releases.</li>
+              <li>Automated repetitive operational workflows and led release regression testing with custom automation.</li>
+            </ul>
+          </article>
+
+          <article class="xp reveal">
+            <div class="top">
+              <h3 class="serif">Project Trainee <span class="co">· Cyberprism Software Solutions</span></h3>
+              <span class="when">Jan 2022 — Jan 2023 · Ernakulam</span>
+            </div>
+            <ul>
+              <li>Converted UI/UX concepts into functional web applications and designed database schemas for secure data storage.</li>
+              <li>Improved website performance, scalability and responsiveness.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Projects -->
+    <section class="block" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="num">03 — Selected Work</span>
+          <h2 class="serif">Things I've built</h2>
+        </div>
+
+        <!-- Featured -->
+        <div class="featured reveal">
+          <div>
+            <span class="flabel"><i class="ri-camera-lens-line"></i> Featured · Computer Vision</span>
+            <h3 class="serif">Room2Move-AI</h3>
+            <p>
+              A computer-vision pipeline that turns a photo or video of a room into a structured moving inventory — detecting items, estimating each one's volume in cubic metres, and flagging whether it needs disassembly. The kind of perception pipeline a moving or storage business uses to produce an accurate quote in minutes.
+            </p>
+            <div class="stack">
+              <span>Python</span><span>Computer Vision</span><span>Object Detection</span><span>Volume Estimation</span>
+            </div>
+            <div class="acts">
+              <a href="https://sreehariah.com/Room2Move-AI/" target="_blank" rel="noopener" class="btn btn-primary"><i class="ri-external-link-line"></i> Live Demo</a>
+              <a href="https://github.com/sreehariah/Room2Move-AI" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ri-github-line"></i> Source Code</a>
+            </div>
+          </div>
+          <div class="lens"><i class="ri-camera-lens-line"></i></div>
+        </div>
+
+        <!-- Grid -->
+        <div class="proj-grid">
+          <article class="card reveal">
+            <div class="chead">
+              <i class="ic ri-mic-ai-line"></i>
+              <a href="https://github.com/sreehariah" target="_blank" rel="noopener" title="GitHub profile"><i class="ri-github-line"></i></a>
+            </div>
+            <h3 class="serif">SonicLabs</h3>
+            <p>A generative-AI project integrating state-of-the-art text-to-speech models, embedding lifelike synthetic voice into dynamic application workflows.</p>
+            <div class="stack"><span>FastAPI</span><span>React</span><span>Generative AI</span></div>
+          </article>
+
+          <article class="card reveal">
+            <div class="chead">
+              <i class="ic ri-tornado-line"></i>
+              <a href="https://github.com/sreehariah" target="_blank" rel="noopener" title="GitHub profile"><i class="ri-github-line"></i></a>
+            </div>
+            <h3 class="serif">Dust Storm Detection</h3>
+            <p>A machine-learning system that detects and predicts dust storms from satellite imagery, processing and analysing complex HDF4 meteorological data.</p>
+            <div class="stack"><span>Python</span><span>SVM</span><span>Scikit-learn</span><span>HDF4</span></div>
+          </article>
+
+          <article class="card reveal">
+            <div class="chead">
+              <i class="ic ri-microscope-line"></i>
+              <a href="https://github.com/sreehariah" target="_blank" rel="noopener" title="GitHub profile"><i class="ri-github-line"></i></a>
+            </div>
+            <h3 class="serif">Blood Cancer Detection</h3>
+            <p>A deep-learning diagnostic tool that identifies markers in medical imaging data (HDF5), served through a full-stack interface for analysis.</p>
+            <div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>Next.js</span><span>Django</span></div>
+          </article>
+        </div>
+
+        <p class="more">More on <a href="https://github.com/sreehariah" target="_blank" rel="noopener">github.com/sreehariah</a></p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="block" id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="num">04 — Capabilities</span>
+          <h2 class="serif">Technical toolkit</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h4><i class="ri-camera-lens-line"></i> Computer Vision</h4>
+            <ul>
+              <li><i class="ri-checkbox-circle-line"></i> Image &amp; Video Analysis</li>
+              <li><i class="ri-checkbox-circle-line"></i> Object Detection &amp; Segmentation</li>
+              <li><i class="ri-checkbox-circle-line"></i> OpenCV, YOLO, CNNs</li>
+              <li><i class="ri-checkbox-circle-line"></i> OCR &amp; 3D / Volume Estimation</li>
+              <li><i class="ri-checkbox-circle-line"></i> Multimodal (Vision + Language)</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <h4><i class="ri-brain-line"></i> AI / Machine Learning</h4>
+            <ul>
+              <li><i class="ri-checkbox-circle-line"></i> Deep Learning (PyTorch, TensorFlow)</li>
+              <li><i class="ri-checkbox-circle-line"></i> Large Language Models &amp; RAG</li>
+              <li><i class="ri-checkbox-circle-line"></i> Scikit-learn</li>
+              <li><i class="ri-checkbox-circle-line"></i> LangChain &amp; Haystack</li>
+              <li><i class="ri-checkbox-circle-line"></i> Vector DBs (Chroma / FAISS)</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <h4><i class="ri-code-s-slash-line"></i> Languages</h4>
+            <ul>
+              <li><i class="ri-checkbox-circle-line"></i> Python</li>
+              <li><i class="ri-checkbox-circle-line"></i> Java</li>
+              <li><i class="ri-checkbox-circle-line"></i> SQL</li>
+              <li><i class="ri-checkbox-circle-line"></i> C / C++</li>
+              <li><i class="ri-checkbox-circle-line"></i> JavaScript / TypeScript</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <h4><i class="ri-stack-line"></i> Full-Stack &amp; Frameworks</h4>
+            <ul>
+              <li><i class="ri-checkbox-circle-line"></i> FastAPI &amp; Django</li>
+              <li><i class="ri-checkbox-circle-line"></i> React &amp; Next.js</li>
+              <li><i class="ri-checkbox-circle-line"></i> REST API Design &amp; Integration</li>
+              <li><i class="ri-checkbox-circle-line"></i> PostgreSQL / MySQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <h4><i class="ri-server-line"></i> DevOps &amp; Cloud</h4>
+            <ul>
+              <li><i class="ri-checkbox-circle-line"></i> Docker &amp; Kubernetes</li>
+              <li><i class="ri-checkbox-circle-line"></i> CI/CD Pipelines</li>
+              <li><i class="ri-checkbox-circle-line"></i> AWS &amp; Google Cloud</li>
+              <li><i class="ri-checkbox-circle-line"></i> Test Automation</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <h4><i class="ri-team-line"></i> Leadership</h4>
+            <ul>
+              <li><i class="ri-checkbox-circle-line"></i> Technical Team Leadership</li>
+              <li><i class="ri-checkbox-circle-line"></i> Architecture &amp; Code Review</li>
+              <li><i class="ri-checkbox-circle-line"></i> Agile / Scrum</li>
+              <li><i class="ri-checkbox-circle-line"></i> End-to-End Ownership</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="wrap reveal">
+        <span class="eyebrow">05 — What's next</span>
+        <h2 class="serif">Let's build something <em>intelligent</em>.</h2>
+        <p>I'm open to opportunities in AI, Computer Vision and backend engineering. Have a problem worth solving, or just want to say hi? My inbox is always open.</p>
+        <a href="mailto:sreehariah1@gmail.com" class="mail">sreehariah1@gmail.com</a>
+      </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-10 py-8 text-center text-gray-500 font-mono text-sm border-t border-gray-800/50">
-    <div class="flex justify-center space-x-6 mb-4">
-      <a href="https://github.com/sreehariah" target="_blank" class="hover:text-primary transition transform hover:-translate-y-1"><i class="ri-github-fill text-2xl"></i></a>
-      <a href="https://linkedin.com/in/sreehari-a-h-678ab9193" target="_blank" class="hover:text-primary transition transform hover:-translate-y-1"><i class="ri-linkedin-fill text-2xl"></i></a>
-      <a href="mailto:sreehariah1@gmail.com" class="hover:text-primary transition transform hover:-translate-y-1"><i class="ri-mail-fill text-2xl"></i></a>
-      <a href="tel:+918113965680" class="hover:text-primary transition transform hover:-translate-y-1"><i class="ri-phone-fill text-2xl"></i></a>
+  <footer>
+    <div class="wrap">
+      <div class="fnote">© 2026 Sreehari A H — AI &amp; Computer Vision Engineer</div>
+      <div class="socials">
+        <a href="https://github.com/sreehariah" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+        <a href="https://linkedin.com/in/sreehari-a-h-678ab9193" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+        <a href="mailto:sreehariah1@gmail.com" aria-label="Email"><i class="ri-mail-fill"></i></a>
+        <a href="tel:+918113965680" aria-label="Phone"><i class="ri-phone-fill"></i></a>
+      </div>
+      <div class="fnote">Built with care · Kollam, India</div>
     </div>
-    <p>Designed & Built with <span class="text-primary">Three.js</span> by Sreehari A H.</p>
-    <p class="mt-1 opacity-50">© 2026 Sreehari A H</p>
   </footer>
 
-  <!-- Scripts -->
-  <!-- Three.js CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <!-- Vanta.js (Uses Three.js for beautiful easy backgrounds) NET Effect -->
-  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
-  
-  <script src="assets/js/three-bg.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
